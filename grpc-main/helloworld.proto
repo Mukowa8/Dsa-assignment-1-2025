@@ -1,0 +1,68 @@
+syntax = "proto3";
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+package helloworld;
+
+// The greeting service definition.
+service CarRental {
+  // Sends a greeting.
+  rpc addCars (Car) returns (CarMessage);
+  rpc createUser (Users) returns (UserCreatedMessage);
+  rpc updateCar (Car) returns (CarMessage);
+  rpc removeCar (google.protobuf.StringValue) returns (CarMessage);
+  rpc listAvailableCars (google.protobuf.Empty) returns (ListProductReesponse);
+  rpc GetProduct(google.protobuf.StringValue) returns (Car);
+  rpc addToCart (Cart) returns (CartMessage);
+  rpc placeOrder (PlaceOrder) returns (CartMessage);
+}
+
+// The request message with the user's name.
+message Car {
+  string make = 1;
+  string model = 2;
+  int32 year =3;
+  float prize = 4;
+  int32 mileage = 5;
+  string plateNo = 6;
+  Status status = 7;
+}
+enum Status{
+  AVAILABLE = 0;
+  UNAVAILABLE= 1;
+}
+// Car Message response
+message CarMessage{
+  string message = 1;
+}
+// The user record.
+message Users {
+  string name = 1;
+  string id =2;
+  string role =3;
+}
+
+// User created message
+message UserCreatedMessage{
+  string message = 1;
+}
+
+//Cart record
+message Cart {
+  string plateNo =1;
+  string id = 2;
+  google.protobuf.Timestamp startDate = 3;
+  google.protobuf.Timestamp endDate = 4;
+}
+message CartMessage {
+    string message = 1;
+}
+
+// Place Order  message
+message PlaceOrder {
+    string message = 1;
+}
+message ListProductReesponse{
+  repeated Car car = 1;
+}
